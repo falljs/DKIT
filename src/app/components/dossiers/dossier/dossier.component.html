@@ -1,0 +1,55 @@
+<div class="row">
+
+  <div class="page-header d-print-none">
+    <div class="container-xl">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-2">
+          <h2 class="page-title">
+            Dossiers
+          </h2>
+        </div>
+        <!-- Page title actions -->
+        <div class="col-auto ms-auto d-print-none">
+          <div class="d-flex mb-2">
+            <input *ngIf="!isPane" type="search" (keyup)="search()" id="inputSearch"
+              class="form-control d-inline-block w-100 me-3" placeholder="Rechercher un dossier client">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-2 mb-3"
+          *ngFor="let dossier of listDossier | paginate: { itemsPerPage: defaultItem, currentPage: page, totalItems: nbrDossier }">
+          <ng-container>
+            <div class="border text-center p-2">
+              <a href="javascript:void(0)" (click)="getDossier(dossier)" style="text-decoration: none;">
+                <img *ngIf="dossier.etat == true" width="75%" src="assets/img/folder_open.png" alt="">
+                <img *ngIf="dossier.etat == false" width="75%" src="assets/img/folder_close.png" alt="">
+                <div class="h3">{{ dossier.nom }}</div>
+                <div style="font-size: smaller;">crée le : {{ dossier.created_at | date:"d-M-y à H:mm" }}</div>
+                <div>crée par : {{ dossier.auteur }}</div>
+              </a>
+            </div>
+          </ng-container>
+        </div>
+        <div class="card-footer d-flex align-items-center" style="height: 40px;">
+          <p class="m-0 text-muted">Affichage
+            <span *ngIf="page == 1">{{defaultItem}}</span>
+            <span *ngIf="page != 1 && page != nbrPage">{{defaultItem * page}}</span>
+            <span *ngIf="page != 1 && page == nbrPage">{{nbrDossier}}</span>
+            sur <span>{{nbrDossier}}</span> Dossiers
+          </p>
+          <ul class="pagination m-0 ms-auto mt-3">
+            <pagination-controls (pageChange)="page = $event" previousLabel="Précédent" nextLabel="Suivant">
+            </pagination-controls>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

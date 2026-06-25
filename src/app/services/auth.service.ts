@@ -1,0 +1,24 @@
+
+import { Injectable } from '@angular/core';
+import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router, UrlTree } from '@angular/router';
+import { UserService } from './user.service';
+import { TokenService } from './token.service';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService implements CanActivate {
+
+  constructor(private router: Router, private userService: UserService, private tokenService: TokenService) { }
+
+    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean|UrlTree {
+
+        if (!this.userService.isUserLoggedIn() && localStorage.getItem("token") != "Bearer " + this.tokenService.getToken()) {
+            //alert("Il faut d'abord se conncter !");
+            this.router.navigate(["login"],{ queryParams: { retUrl: route.url} });
+            return false;
+        }
+        return true;
+    }
+
+}
